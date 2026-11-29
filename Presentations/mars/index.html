@@ -45,7 +45,7 @@
 					</div>
 					<div class= "cs-presentation-footer" style= "padding-left: 50px">
 						<div class="cs-presentation-footer-logo">
-							<p style="color:var(--gold); ">&copy; David Dovrat, October 2026</p>
+							<p style="color:var(--gold); ">&copy; David Dovrat, November 2026</p>
 						</div>
 						<div class="cs-presentation-footer-logo">
 							<img src="https://www.cs.technion.ac.il/logo/technion_taub_cs-english/png/Technion_TaubCS_Logo_Pos.png" alt="CS@Technion">
@@ -67,8 +67,8 @@
 							<li class="fragment fade-in">
 								Get acquainted with:
 								<ul>
-									<li class="fragment fade-in">Consensus</li>
 									<li class="fragment fade-in">Pursuit</li>
+									<li class="fragment fade-in">Consensus</li>
 									<li class="fragment fade-in">Task Allocation</li>
 								</ul>
 							</li>
@@ -80,11 +80,11 @@
 				</section>
 				<section>
 					<section>
-						<h1>Our Paradigm</h1>
+						<h1>The Paradigm</h1>
 					</section>
 					<section>
 						<div>
-							<h2>Our MARS Paradigm:</h2>
+							<h2>MARS Paradigm:</h2>
 						</div>
 						<div style="padding-right: 20%;">
 							<blockquote style="width: 100%;">
@@ -98,56 +98,6 @@
 							<li class="fragment fade-in">crude sensors with limited range and scope.</li>
 						</p>
 					</section>
-					<section>
-						<h2>Some Swarm Manipulation Methods:</h2>
-							<ul>
-								<li class="fragment fade-in">Broadcast Control</li>
-								<li class="fragment fade-in">Direct Control over member agents</li>
-								<li class="fragment fade-in">Gradient Ascent over a Scalar Potential Field</li>
-							</ul>
-					</section>
-				</section>
-				<section>
-					<section>
-						<h1>Consensus</h1>
-					</section>
-					<section class="r-fit-text">
-						<div>
-							<h2>Classic Consensus</h2>
-							<div>
-								<p>
-									$$
-										\dot{p}_i = \sum \limits_{j \sim i} (p_j - p_i),
-									$$
-								</p>
-								<p>
-									or in matrix notation:
-								</p>
-								<p>
-									$$
-										\dot{p} = -L(\mathcal{G})p
-									$$
-								</p>
-								<p>
-									where $\mathcal{G} = (\mathcal{V},\mathcal{E})$ is the system graph depicting which nodes are connected to which, and $L(\mathcal{G})$ is the corresponding graph Laplacian.
-								</p>
-							</div>
-						</div>
-						<div class="fragment fade-in">
-							<h2>Bearing Only Consensus</h2>
-							<div>
-								<p>
-									$$
-										\dot{p}_i = \sum \limits_{j \sim i} \dfrac{p_j - p_i}{\left\Vert{p_j - p_i}\right\Vert},
-									$$
-								</p>
-								<p>
-									where the sensors are much simpler but the mathematical analysis of the resulting behavior is much harder.
-								</p>
-							</div>
-						</div>
-					</section>
-					<section data-background-iframe="nlogo/Consensus.html"  data-background-interactive></section>
 				</section>
 				<section>
 					<section>
@@ -175,28 +125,24 @@
 							</p>
 						</div>
 					</section>
-					<section style="text-align: center;" data-background-iframe="nlogo/pure_pursuit.html" data-background-interactive></section>
 					<section class="r-fit-text" >
-						<h2>Cyclic Pursuit</h2>
+						<h2>Bearing Only Pursuit</h2>
 						<p>
-							A Multi-Agent variation of the pure pursuit problem.
+							A variation of the pure pursuit problem.
 						</p>
 						<p>
 							$$
 								\dot{p_i} = \frac{p_{i+1} - p_i}{\left\vert p_{i+1} - p_i \right\vert}
 							$$
 						</p>
-						<p>
-							Similar to unidirectional ring topology consensus if the agents had bearing only sensors or constant, uniform speed.
-						</p>
 					</section>
 					<section>
-						<h2>Unicycle Cyclic Pursuit</h2>
+						<h2>Unicycle Pursuit</h2>
 						<div class="double_col">
 							<div>
 								<img src="./images/unicycleModel.png" alt="Unicycle Model Diagram" width="70%">
 							</div>
-							<div class="r-fit-text" style="width: 100%; padding-top:20%;">
+							<div class="r-fit-text" style="width: 100%; padding-top:10%;">
 								<p>
 									$$
 									\left[
@@ -226,32 +172,158 @@
 							</div>
 						</div>
 					</section>
-					<section data-background-iframe="nlogo/unicycleCyclicPursuit.html"  data-background-interactive></section>
+				</section>
+				<section>
+					<section>
+						<h1>Consensus</h1>
+					</section>
+					<section class="r-fit-text">
+						<div>
+							<h2>"Classic" Consensus</h2>
+							<div>
+								<p>
+									$$
+										\dot{p}_i = \sum \limits_{j \sim i} (p_j - p_i),
+									$$
+								</p>
+								<p>
+									or in matrix notation:
+								</p>
+								<p>
+									$$
+										\dot{p} = -L(\mathcal{G})p
+									$$
+								</p>
+								<p style="padding-right: 20%;">
+									where $\mathcal{G} = (\mathcal{V},\mathcal{E})$ is the system graph depicting which nodes are connected to which, and $L(\mathcal{G})$ is the corresponding graph Laplacian.
+								</p>
+							</div>
+						</div>
+					</section>
+					<section class="r-fit-text">
+						<div>
+							<h2>Bearing Only Consensus</h2>
+							<div>
+								<p>
+									$$
+										\dot{p}_i = \sum \limits_{j \sim i} \dfrac{p_j - p_i}{\left\Vert{p_j - p_i}\right\Vert},
+									$$
+								</p>
+								<p style="padding-right: 20%;">
+									where the sensors are much simpler but the mathematical analysis of the resulting behavior is much harder.
+								</p>
+							</div>
+						</div>
 					</section>
 				</section>
 				<section>
 					<section>
 						<h1>Task Allocation</h1>
 					</section>
+					<section class="r-fit-text">
+						<h2>Task Allocation</h2>
+						<p>
+							Task Allocation addresses the question:
+							<strong>Which agents should perform which tasks?</strong>
+						</p>
+						<ul>
+							<li class="fragment fade-in">
+								Tasks may be spatially distributed and discovered online.
+							</li>
+							<li class="fragment fade-in">
+								Different tasks may require different numbers of agents.
+							</li>
+							<li class="fragment fade-in">
+								Agents operate using only local information.
+							</li>
+							<li class="fragment fade-in">
+								Assignments must adapt as tasks appear, disappear, or change.
+							</li>
+						</ul>
+						<div class="fragment fade-in">
+							<p style="padding-right: 50%;">
+								The challenge is especially interesting in large swarms with
+								limited sensing, limited communication, and no centralized planner.
+							</p>
+						</div>
+					</section>
+					<section class="r-fit-text"  style="padding-right: 20%;">
+						<div>
+							<h2>Geometric Task Allocation</h2>
+							<p>
+								Agents must discover locations requiring service and distribute themselves according to an unknown demand profile.
+							</p>
+							<p>
+								The resulting behavior emerges from simple local attraction-repulsion interactions.
+							</p>
+						</div>
+						<div class="fragment fade-in">
+							<p>
+								Example:
+								<a href="https://youtu.be/1_5f0MnUJag">CDC 2023 Geometric Task Allocation Simulation</a>
+							</p>
+						</div>
+					</section>
 				</section>
 				<section>
 					<section>
 						<h1>Bringing it all together</h1>
 					</section>
-					<section style="text-align: center;" data-background-iframe="nlogo/dovrat2017.html" data-background-interactive></section>
+					<section style="text-align: center;" data-background-iframe="nlogo/pure_pursuit.html" data-background-interactive></section>
+					<section data-background-iframe="nlogo/unicycleCyclicPursuit.html"  data-background-interactive></section>
+					<section data-background-iframe="nlogo/Consensus.html"  data-background-interactive></section>
 					<section>
-						<h2>Gathering of Unicycle Bearing-Only Sector Visibility</h2>
-						<p>
-						David Dovrat and Alfred M. Bruckstein, "On gathering and control of unicycle a(ge)nts with crude sensing capabilities", <a href="https://doi.org/10.1109/MIS.2017.4531231"><em>IEEE Intelligent Systems</em></a>, vol. 32, no. 6, pp. 40–46, Nov./Dec. 2017.
-						</p>
+						<h2>Some Swarm Manipulation Methods:</h2>
+							<ul>
+								<li class="fragment fade-in">Broadcast Control</li>
+								<li class="fragment fade-in">Direct Control over member agents</li>
+								<li class="fragment fade-in">Gradient Ascent over a Scalar Potential Field</li>
+							</ul>
 					</section>
+					<section style="text-align: center;" data-background-iframe="nlogo/dovrat2017.html" data-background-interactive></section>
 				</section>
 				<section>
 					<section>
 						<h1>Resources</h1>
 					</section>
+					<section class="r-fit-text">
+						<h2>Selected Publications</h2>
+						<ol style="padding-right: 20%;">
+							<li>
+								Y. Koifman, A. Barel, and A. M. Bruckstein,
+								<strong>Distributed and Decentralized Task Allocation
+								for Heterogeneous Swarms</strong>,
+								AROB Journal of Artificial Life and Robotics, 2026.
+							</li>
+							<li>
+								G. Merkulov, E. Iceland, S. Michaeli,
+								Y. Riechkind, O. Gal, A. Barel, and T. Shima,
+								<strong>Reinforcement Learning Based Decentralized
+								Weapon-Target Assignment and Guidance</strong>,
+								AIAA SciTech 2024.
+							</li>
+							<li>
+								Y. Koifman, A. Barel, and A. M. Bruckstein,
+								<strong>Distributed and Decentralized Control and
+								Task Allocation for Flexible Swarms</strong>,
+								2024.
+							</li>
+							<li>
+								M. Amir, Y. Koifman, Y. Bloch,
+								A. Barel, and A. M. Bruckstein,
+								<strong>Multi-Agent Distributed and Decentralized
+								Geometric Task Allocation</strong>,
+								<a href="https://doi.org/10.1109/CDC49753.2023.10383740">
+									IEEE CDC 2023
+								</a>.
+							</li>
+							<li>
+								D. Dovrat and A. M. Bruckstein, <strong>On gathering and control of unicycle a(ge)nts with crude sensing capabilities</strong>, <a href="https://doi.org/10.1109/MIS.2017.4531231"><em>IEEE Intelligent Systems</em></a>, vol. 32, no. 6, pp. 40–46, Nov./Dec. 2017.
+							</li>
+						</ol>
+					</section>
 					<section>
-						<h2>Useful Resources</h2>
+						<h2>Further Inquiry</h2>
 						<ul>
 							<li>
 								<a href="https://tasp.technion.ac.il/">Technion Autonomous Systems Program</a>
@@ -260,7 +332,7 @@
 								<a href="https://cis.cs.technion.ac.il">Center for Intelligent Systems</a>
 							</li>
 							<li>
-								MARS lab <a href="https://mars.cs.technion.ac.il/" >website</a>
+								MARS lab <a href="https://mars.cs.technion.ac.il/">website</a>
 							</li>
 							<li>
 								Freddy Bruckstein's personal <a href="https://freddy.cs.technion.ac.il/" >website</a>
