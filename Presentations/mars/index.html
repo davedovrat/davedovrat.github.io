@@ -4,20 +4,23 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<meta name="author" content="daved" >
+		<meta name="author" content="David D." >
 		<meta name="description" content="Multi-Agent Robotic Systems at the Technion">
 
-		<title>Multi-Agent Systems</title>
+		<title>MARS</title>
+
 		<link rel="shortcut icon" href="https://cs.technion.ac.il/img/favicon/favicon.ico"/>
 
 		<link rel="stylesheet" href="../revealJS/dist/reset.css">
 		<link rel="stylesheet" href="../revealJS/dist/reveal.css">
-		<link rel="stylesheet" href="../revealJS/dist/theme/white.css">
-		<link rel="stylesheet" type="text/css" href="css/grid.css" />
+		<link rel="stylesheet" href="../revealJS/dist/theme/simple.css">
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="../revealJS/plugin/highlight/monokai.css">
 		
+		<!-- custom -->
+		<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Assistant'>
+		<link rel="stylesheet" href="../css/cs_presentation.css">
 
 		<!-- Enable Mathjax -->		
 		<script type="text/x-mathjax-config">
@@ -28,30 +31,45 @@
 		
 	</head>
 	<body>
-		<div class="reveal" style="font-family:'Assistant';">
+		<div class="reveal">
 			<div class="slides" style="text-align: left;">
-				<section data-background="../images/title.png">
-					<div style="position: absolute; width: 80%; left: -40px; top: 0px;">
-						<h1 style="color:white;">MARS</h1>
-						<h4 style="color:#d39f10;">Consensus in Pursuit</h4>
-						<p style="color:#d39f10;">David Dovrat, May 2023</p>
+				<section data-background-color="white" style="padding:0;">
+					<div class="cs-presentation-title">
+						<div class="cs-presentation-title-trapezoid"></div>
+						<div style="padding-top:10%;">
+							<h1>MARS</h1>
+							<h4 style="background-color: var(--gold); color: white;">
+								Multi-Agent Robotic Systems
+							</h4>
+						</div>
+					</div>
+					<div class= "cs-presentation-footer" style= "padding-left: 50px">
+						<div class="cs-presentation-footer-logo">
+							<p style="color:var(--gold); ">&copy; David Dovrat, October 2026</p>
+						</div>
+						<div class="cs-presentation-footer-logo">
+							<img src="https://www.cs.technion.ac.il/logo/technion_taub_cs-english/png/Technion_TaubCS_Logo_Pos.png" alt="CS@Technion">
+						</div>
 					</div>
 				</section>
-				<section data-background="../images/body.svg">
+				<section>
 					<section>
 						<h1 style="color:#002047">Agenda</h1>
 					</section>
 					<section>
-						<h2 style="color:#002047">We will:</h2>
-						<ul class="r-fit-text">
+						<div>
+							<h2>We will:</h2>
+						</div>
+						<ul>
 							<li class="fragment fade-in">
 								Consider Proverbs 6:6 as a paradigm.
 							</li>
 							<li class="fragment fade-in">
 								Get acquainted with:
 								<ul>
-									<li class="fragment fade-in">the Consensus Problem</li>
-									<li class="fragment fade-in">the Pursuit Problem</li>
+									<li class="fragment fade-in">Consensus</li>
+									<li class="fragment fade-in">Pursuit</li>
+									<li class="fragment fade-in">Task Allocation</li>
 								</ul>
 							</li>
 							<li class="fragment fade-in">
@@ -60,16 +78,20 @@
 						</ul>
 					</section>
 				</section>
-				<section data-background="../images/body.svg">
+				<section>
 					<section>
-						<h1 style="color:#002047;">A Word on Our Paradigm</h1>
+						<h1>Our Paradigm</h1>
 					</section>
 					<section>
-						<h2 style="color:#002047;">Our MARS Paradigm:</h2>
-						<blockquote style="width: 80%;">
-							&ldquo;Go to the ant, thou sluggard; consider her ways, and be wise.&rdquo;
-						</blockquote>
-						<p style="text-align: right;">- Proverbs 6:6, KJV</p>
+						<div>
+							<h2>Our MARS Paradigm:</h2>
+						</div>
+						<div style="padding-right: 20%;">
+							<blockquote style="width: 100%;">
+								&ldquo;Go to the ant, thou sluggard; consider her ways, and be wise.&rdquo;
+							</blockquote>
+							<p style="text-align: right;">- Proverbs 6:6, KJV</p>
+						</div>
 						<ul>
 							<li class="fragment fade-in">anonymous, identical agents with</li>
 							<li class="fragment fade-in">no means of communication other than</li>
@@ -77,7 +99,7 @@
 						</p>
 					</section>
 					<section>
-						<h2 style="color:#002047;">Some Swarm Manipulation Methods:</h2>
+						<h2>Some Swarm Manipulation Methods:</h2>
 							<ul>
 								<li class="fragment fade-in">Broadcast Control</li>
 								<li class="fragment fade-in">Direct Control over member agents</li>
@@ -85,61 +107,77 @@
 							</ul>
 					</section>
 				</section>
-				<section data-background="../images/body.svg">
+				<section>
 					<section>
-						<h1 style="color:#002047;">The Consensus Problem</h1>
+						<h1>Consensus</h1>
 					</section>
-					<section>
-						<h2 style="color:#002047;">Classic Consensus</h2>
-						<div class="r-fit-text">
-						<p>
-							$$
-								\dot{p}_i = \sum \limits_{j \sim i} (p_j - p_i),
-							$$
-						</p>
-						<p>
-							or in matrix notation:
-						</p>
-						<p>
-							$$
-								\dot{p} = -L(\mathcal{G})p
-							$$
-						</p>
-						<p>
-							where $\mathcal{G} = (\mathcal{V},\mathcal{E})$ is the system graph depicting which nodes are connected to which, and $L(\mathcal{G})$ is the corresponding graph Laplacian.
-						</p>
+					<section class="r-fit-text">
+						<div>
+							<h2>Classic Consensus</h2>
+							<div>
+								<p>
+									$$
+										\dot{p}_i = \sum \limits_{j \sim i} (p_j - p_i),
+									$$
+								</p>
+								<p>
+									or in matrix notation:
+								</p>
+								<p>
+									$$
+										\dot{p} = -L(\mathcal{G})p
+									$$
+								</p>
+								<p>
+									where $\mathcal{G} = (\mathcal{V},\mathcal{E})$ is the system graph depicting which nodes are connected to which, and $L(\mathcal{G})$ is the corresponding graph Laplacian.
+								</p>
+							</div>
+						</div>
+						<div class="fragment fade-in">
+							<h2>Bearing Only Consensus</h2>
+							<div>
+								<p>
+									$$
+										\dot{p}_i = \sum \limits_{j \sim i} \dfrac{p_j - p_i}{\left\Vert{p_j - p_i}\right\Vert},
+									$$
+								</p>
+								<p>
+									where the sensors are much simpler but the mathematical analysis of the resulting behavior is much harder.
+								</p>
+							</div>
 						</div>
 					</section>
 					<section data-background-iframe="nlogo/Consensus.html"  data-background-interactive></section>
 				</section>
-				<section data-background="../images/body.svg">
+				<section>
 					<section>
-						<h1 style="color:#002047;">The Pursuit Problem</h1>
+						<h1>Pursuit</h1>
 					</section>
 					<section  class="r-fit-text">
-						<h2 style="color:#002047;">Pure Pursuit</h2>
+						<h2>Pure Pursuit</h2>
 						<div>
-						<p>
-							$$
-								\dot{p} = \frac{p_m - p}{\left\vert p_m - p \right\vert}
-							$$
-						</p>
-						The single agent problem has an explicit solution:
-						<p>
-							$$
-								\frac{dy}{dx} = \frac{y - t}{x - x_0}
-							$$
-						</p>
-
-						<p>
-							$$ \Downarrow $$
-							$$ y(x) = \frac{\left({x_0 - x}\right)^2 }{4 x_0} - \frac{x_0}{2} \ln\left({\frac{x_0 - x}{x_0}}\right). $$
-						</p>
+							<p>
+								$$
+									\dot{p} = \frac{p_m - p}{\left\vert p_m - p \right\vert}
+								$$
+							</p>
+							<p>
+								The single agent problem has an explicit solution:
+							</p>
+							<p>
+								$$
+									\frac{dy}{dx} = \frac{y - t}{x - x_0}
+								$$
+							</p>
+							<p>
+								$$ \Downarrow $$
+								$$ y(x) = \frac{\left({x_0 - x}\right)^2 }{4 x_0} - \frac{x_0}{2} \ln\left({\frac{x_0 - x}{x_0}}\right). $$
+							</p>
 						</div>
 					</section>
 					<section style="text-align: center;" data-background-iframe="nlogo/pure_pursuit.html" data-background-interactive></section>
-					<section>
-						<h2 style="color:#002047;">Cyclic Pursuit</h2>
+					<section class="r-fit-text" >
+						<h2>Cyclic Pursuit</h2>
 						<p>
 							A Multi-Agent variation of the pure pursuit problem.
 						</p>
@@ -153,13 +191,13 @@
 						</p>
 					</section>
 					<section>
-						<h2 style="color:#002047;">Unicycle Cyclic Pursuit</h2>
-						<div class="grid-container-half">
-							<div class="right">
-								<img src="./images/unicycleModel.png" alt="Unicycle Model Diagram" width="100%">
+						<h2>Unicycle Cyclic Pursuit</h2>
+						<div class="double_col">
+							<div>
+								<img src="./images/unicycleModel.png" alt="Unicycle Model Diagram" width="70%">
 							</div>
-							<div class="left" style="width: 400px;">
-								<p class="r-fit-text">
+							<div class="r-fit-text" style="width: 100%; padding-top:20%;">
+								<p>
 									$$
 									\left[
 									\begin{array}{c}
@@ -184,38 +222,45 @@
 									\right]
 									$$
 								</p>
-								<p class="r-fit-text">The Unicycle Model is a popular simplification of vehicles that have a "forward" orientation and cannot move sideways.</p>
+								<p>The Unicycle Model is a popular simplification of vehicles that have a "forward" orientation and cannot move sideways.</p>
 							</div>
 						</div>
 					</section>
 					<section data-background-iframe="nlogo/unicycleCyclicPursuit.html"  data-background-interactive></section>
 					</section>
 				</section>
-				<section data-background="../images/body.svg">
+				<section>
 					<section>
-						<h1  style="color:#002047;">Bringing it all together</h1>
+						<h1>Task Allocation</h1>
+					</section>
+				</section>
+				<section>
+					<section>
+						<h1>Bringing it all together</h1>
 					</section>
 					<section style="text-align: center;" data-background-iframe="nlogo/dovrat2017.html" data-background-interactive></section>
 					<section>
-						<h2  style="color:#002047;">Gathering of Unicycle Bearing-Only Sector Visibility</h2>
+						<h2>Gathering of Unicycle Bearing-Only Sector Visibility</h2>
 						<p>
 						David Dovrat and Alfred M. Bruckstein, "On gathering and control of unicycle a(ge)nts with crude sensing capabilities", <a href="https://doi.org/10.1109/MIS.2017.4531231"><em>IEEE Intelligent Systems</em></a>, vol. 32, no. 6, pp. 40–46, Nov./Dec. 2017.
 						</p>
 					</section>
-				</section>	
-				<section data-background="../images/body.svg">
+				</section>
+				<section>
 					<section>
-						<h1 style="color:#002047">Useful Resources</h1>
+						<h1>Resources</h1>
 					</section>
 					<section>
-						<h2 style="color:#002047">Useful Resources</h2>
+						<h2>Useful Resources</h2>
 						<ul>
-							<li>This Presentation @ https://davedovrat.github.io/mars/</li>
 							<li>
 								<a href="https://tasp.technion.ac.il/">Technion Autonomous Systems Program</a>
 							</li>
 							<li>
 								<a href="https://cis.cs.technion.ac.il">Center for Intelligent Systems</a>
+							</li>
+							<li>
+								MARS lab <a href="https://mars.cs.technion.ac.il/" >website</a>
 							</li>
 							<li>
 								Freddy Bruckstein's personal <a href="https://freddy.cs.technion.ac.il/" >website</a>
@@ -226,6 +271,12 @@
 						</ul>
 					</section>
 				</section>
+			</div>
+			<div class="cs-presentation-footer">
+				<div class="cs-presentation-footer-trapezoid"></div>
+				<div class="cs-presentation-footer-logo">
+					<img src="https://www.cs.technion.ac.il/logo/technion_taub_cs-english/png/Technion_TaubCS_Logo_Pos.png" alt="CS@Technion">
+				</div>
 			</div>
 		</div>
 
@@ -240,11 +291,11 @@
 			// - https://revealjs.com/config/
 			Reveal.initialize({
 				hash: true,
-
+				disableLayout: true,
 				// Learn about plugins: https://revealjs.com/plugins/
-				plugins: [ RevealMarkdown, RevealZoom,  RevealHighlight, RevealNotes ]
+				plugins: [RevealZoom]
 			});
-			
+
 			Reveal.configure({	backgroundTransition: 'concave',
 										transition: 'convex'
 									 });
